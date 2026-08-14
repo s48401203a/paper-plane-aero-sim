@@ -1,0 +1,50 @@
+{
+  "id": "kingfisher",
+  "name_zh": "翠鸟",
+  "name_en": "Kingfisher",
+  "family": "glider",
+  "origin": "常见窄机长翼折法，俗称翠鸟/鱼狗，演示 data/folds 自动导入",
+  "record_note": "比宽翼滑翔稍快，直线更好。",
+  "fold_steps": [
+    "纵向对折留中线",
+    "机头折成中等尖角，不要收得像飞镖那么窄",
+    "主翼后掠约 30°",
+    "翼尖略收，做成轻微梯形",
+    "上反 8°，后缘浅折升降舵"
+  ],
+  "mass_g": 4.99,
+  "span_m": 0.205,
+  "length_m": 0.172,
+  "area_m2": 0.0192,
+  "mac_m": 0.088,
+  "thickness_m": 0.001,
+  "sweep_deg": 30,
+  "dihedral_deg": 8,
+  "aero": {
+    "cd0": 0.036,
+    "oswald_e": 0.74,
+    "cl0": 0.1,
+    "cla_per_rad": 2.95,
+    "cl_max": 0.9,
+    "alpha_stall_deg": 13,
+    "cm0": 0.042,
+    "cma_per_rad": -0.44,
+    "cmq": -10.2,
+    "cyb_per_rad": -0.4,
+    "clb_per_rad": -0.12,
+    "cnb_per_rad": 0.1,
+    "clp": -0.46,
+    "cnr": -0.18
+  },
+  "throw": {
+    "speed_ms": 5.5,
+    "pitch_deg": 10.0,
+    "hint": "中等轻送，翠鸟喜欢平稳气流"
+  },
+  "visual": {
+    "style": "swallow",
+    "paper": "#eef4e4",
+    "nose_sharp": 0.5,
+    "tail_fork": 0.18
+  }
+}

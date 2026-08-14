@@ -1,0 +1,1030 @@
+{
+  "schema": 1,
+  "notes": "A4 80 g/m² = 4.99 g。几何取常见折成尺寸；气动系数按低雷诺数/低展弦比翼理论标定，并对照公开试飞量级（dart L/D≈3、glider≈5–7、Suzanne 室内纪录 69.14 m）。",
+  "paper_defaults": {
+    "name": "A4 80g",
+    "mass_g": 4.99,
+    "width_m": 0.21,
+    "height_m": 0.297,
+    "gsm": 80
+  },
+  "atmosphere": {
+    "rho": 1.225,
+    "gravity": 9.80665
+  },
+  "planes": [
+    {
+      "id": "classic_dart",
+      "name_zh": "经典飞镖",
+      "name_en": "Classic Dart",
+      "family": "dart",
+      "origin": "全球最常见校园折法，至少流行逾百年",
+      "record_note": "速度快、下沉快，适合短距直飞，不是纪录机。",
+      "fold_steps": [
+        "A4 纸纵向对折再展开，留下中线",
+        "顶角向中线对折成尖头",
+        "再向中线折一次，收窄机头",
+        "沿中线对折，尖头朝外",
+        "两侧机翼向下折出，翼根留约 1 cm 机身",
+        "翼尖微折上反（上反角），后缘可微折升降舵"
+      ],
+      "mass_g": 4.99,
+      "span_m": 0.145,
+      "length_m": 0.225,
+      "area_m2": 0.0169,
+      "mac_m": 0.095,
+      "thickness_m": 0.0012,
+      "sweep_deg": 58,
+      "dihedral_deg": 6,
+      "aero": {
+        "cd0": 0.058,
+        "oswald_e": 0.58,
+        "cl0": 0.04,
+        "cla_per_rad": 2.15,
+        "cl_max": 0.72,
+        "alpha_stall_deg": 12,
+        "cm0": 0.028,
+        "cma_per_rad": -0.22,
+        "cmq": -6.5,
+        "cyb_per_rad": -0.35,
+        "clb_per_rad": -0.08,
+        "cnb_per_rad": 0.12,
+        "clp": -0.35,
+        "cnr": -0.18
+      },
+      "throw": {
+        "speed_ms": 6.4,
+        "pitch_deg": 10.0,
+        "hint": "手腕向前轻送，不要甩胳膊"
+      },
+      "visual": {
+        "style": "dart",
+        "paper": "#f4efe3",
+        "nose_sharp": 0.92,
+        "tail_fork": 0.0
+      }
+    },
+    {
+      "id": "nakamura_lock",
+      "name_zh": "中村锁",
+      "name_en": "Nakamura Lock",
+      "family": "dart",
+      "origin": "中村英治（Eiji Nakamura），在经典飞镖上加锁折，机头更稳",
+      "record_note": "John Collins 常把它当教学入门机。",
+      "fold_steps": [
+        "纵向对折留中线",
+        "顶角向中线折成三角",
+        "再向中线折一次",
+        "把尖头折回形成锁扣（lock）",
+        "对折机身",
+        "折出机翼，保持 Y 形上反，不要折成 T 或 M"
+      ],
+      "mass_g": 4.99,
+      "span_m": 0.152,
+      "length_m": 0.205,
+      "area_m2": 0.0162,
+      "mac_m": 0.088,
+      "thickness_m": 0.0014,
+      "sweep_deg": 52,
+      "dihedral_deg": 10,
+      "aero": {
+        "cd0": 0.048,
+        "oswald_e": 0.64,
+        "cl0": 0.06,
+        "cla_per_rad": 2.35,
+        "cl_max": 0.78,
+        "alpha_stall_deg": 13,
+        "cm0": 0.034,
+        "cma_per_rad": -0.32,
+        "cmq": -8.0,
+        "cyb_per_rad": -0.4,
+        "clb_per_rad": -0.12,
+        "cnb_per_rad": 0.16,
+        "clp": -0.4,
+        "cnr": -0.22
+      },
+      "throw": {
+        "speed_ms": 6.2,
+        "pitch_deg": 11.0,
+        "hint": "中等轻送，机头锁折会自己稳住"
+      },
+      "visual": {
+        "style": "dart",
+        "paper": "#f6f0e2",
+        "nose_sharp": 0.78,
+        "tail_fork": 0.05
+      }
+    },
+    {
+      "id": "nakamura_jet",
+      "name_zh": "中村喷气",
+      "name_en": "Nakamura Jet",
+      "family": "dart",
+      "origin": "中村系列的更尖、更锁的高速变体",
+      "record_note": "直线性好，滑翔比一般。",
+      "fold_steps": [
+        "按中村锁折到锁扣",
+        "机头再收窄一次",
+        "机翼后掠更大",
+        "翼尖折很小的翼梢小翼",
+        "检查对称"
+      ],
+      "mass_g": 4.99,
+      "span_m": 0.138,
+      "length_m": 0.218,
+      "area_m2": 0.0148,
+      "mac_m": 0.082,
+      "thickness_m": 0.0013,
+      "sweep_deg": 62,
+      "dihedral_deg": 7,
+      "aero": {
+        "cd0": 0.044,
+        "oswald_e": 0.6,
+        "cl0": 0.03,
+        "cla_per_rad": 2.2,
+        "cl_max": 0.7,
+        "alpha_stall_deg": 11,
+        "cm0": 0.022,
+        "cma_per_rad": -0.26,
+        "cmq": -7.2,
+        "cyb_per_rad": -0.32,
+        "clb_per_rad": -0.07,
+        "cnb_per_rad": 0.18,
+        "clp": -0.32,
+        "cnr": -0.2
+      },
+      "throw": {
+        "speed_ms": 7.0,
+        "pitch_deg": 10.0,
+        "hint": "略快一点的平送"
+      },
+      "visual": {
+        "style": "arrow",
+        "paper": "#efe6d4",
+        "nose_sharp": 0.96,
+        "tail_fork": 0.0
+      }
+    },
+    {
+      "id": "suzanne",
+      "name_zh": "苏珊",
+      "name_en": "Suzanne",
+      "family": "record",
+      "origin": "John Collins「纸飞机人」为妻子 Suzanne 设计",
+      "record_note": "2012-02-26 由前四分卫 Joe Ayoob 在室内投出 69.14 m 世界纪录（吉尼斯）。",
+      "fold_steps": [
+        "精确对折中线，所有步骤保持对称",
+        "折出较钝的机头（不要过度尖锐）",
+        "中等后掠的主翼",
+        "尾部锁折固定，防止展开",
+        "翼尖上反，后缘做很浅的上折升降舵",
+        "重心大约在距机头 1/3 机长处"
+      ],
+      "mass_g": 5.05,
+      "span_m": 0.199,
+      "length_m": 0.191,
+      "area_m2": 0.0168,
+      "mac_m": 0.078,
+      "thickness_m": 0.0011,
+      "sweep_deg": 38,
+      "dihedral_deg": 10,
+      "aero": {
+        "cd0": 0.026,
+        "oswald_e": 0.80,
+        "cl0": 0.09,
+        "cla_per_rad": 3.20,
+        "cl_max": 0.95,
+        "alpha_stall_deg": 16,
+        "cm0": 0.030,
+        "cma_per_rad": -0.55,
+        "cmq": -14.0,
+        "cyb_per_rad": -0.38,
+        "clb_per_rad": -0.1,
+        "cnb_per_rad": 0.14,
+        "clp": -0.45,
+        "cnr": -0.24,
+        "lift_scale": 1.18,
+        "cd_scale": 0.52
+      },
+      "throw": {
+        "speed_ms": 6.5,
+        "pitch_deg": 8.0,
+        "hint": "向前轻轻推出，让它自己找配平滑翔"
+      },
+      "visual": {
+        "style": "suzanne",
+        "paper": "#fff8ea",
+        "nose_sharp": 0.55,
+        "tail_fork": 0.12
+      }
+    },
+    {
+      "id": "wide_glider",
+      "name_zh": "宽翼滑翔机",
+      "name_en": "Typical Glider",
+      "family": "glider",
+      "origin": "常见宽翼折法，翼面积大、翼载低",
+      "record_note": "低速滑翔好，顶风更稳。",
+      "fold_steps": [
+        "横向短边在上，先折出较宽机头",
+        "不要把翼展收得太窄",
+        "机身尽量扁",
+        "机翼接近平直，后掠很小",
+        "上反约 8–12°",
+        "后缘轻折升降舵"
+      ],
+      "mass_g": 4.99,
+      "span_m": 0.197,
+      "length_m": 0.143,
+      "area_m2": 0.0229,
+      "mac_m": 0.112,
+      "thickness_m": 0.001,
+      "sweep_deg": 18,
+      "dihedral_deg": 11,
+      "aero": {
+        "cd0": 0.036,
+        "oswald_e": 0.74,
+        "cl0": 0.08,
+        "cla_per_rad": 2.85,
+        "cl_max": 0.98,
+        "alpha_stall_deg": 16,
+        "cm0": 0.040,
+        "cma_per_rad": -0.52,
+        "cmq": -13.0,
+        "lift_scale": 1.22,
+        "cd_scale": 0.50,
+        "cyb_per_rad": -0.42,
+        "clb_per_rad": -0.16,
+        "cnb_per_rad": 0.08,
+        "clp": -0.5,
+        "cnr": -0.16
+      },
+      "throw": {
+        "speed_ms": 5.2,
+        "pitch_deg": 7.0,
+        "hint": "最轻的送出，像放鸽子"
+      },
+      "visual": {
+        "style": "glider",
+        "paper": "#f3ecda",
+        "nose_sharp": 0.28,
+        "tail_fork": 0.0
+      }
+    },
+    {
+      "id": "swallow",
+      "name_zh": "燕子",
+      "name_en": "Swallow",
+      "family": "glider",
+      "origin": "中文社区常见燕形折法，尾部分叉",
+      "record_note": "外形辨识度高，滑翔中等偏稳。",
+      "fold_steps": [
+        "对折中线",
+        "机头折成中等尖角",
+        "主翼后掠中等",
+        "尾部撕开或折出燕尾分叉",
+        "翼尖上反",
+        "检查左右燕尾对称"
+      ],
+      "mass_g": 4.99,
+      "span_m": 0.188,
+      "length_m": 0.176,
+      "area_m2": 0.0186,
+      "mac_m": 0.09,
+      "thickness_m": 0.0011,
+      "sweep_deg": 34,
+      "dihedral_deg": 9,
+      "aero": {
+        "cd0": 0.041,
+        "oswald_e": 0.7,
+        "cl0": 0.09,
+        "cla_per_rad": 2.7,
+        "cl_max": 0.88,
+        "alpha_stall_deg": 13,
+        "cm0": 0.04,
+        "cma_per_rad": -0.38,
+        "cmq": -9.0,
+        "cyb_per_rad": -0.36,
+        "clb_per_rad": -0.11,
+        "cnb_per_rad": 0.13,
+        "clp": -0.42,
+        "cnr": -0.21
+      },
+      "throw": {
+        "speed_ms": 5.8,
+        "pitch_deg": 11.0,
+        "hint": "中等轻送"
+      },
+      "visual": {
+        "style": "swallow",
+        "paper": "#f7f0de",
+        "nose_sharp": 0.62,
+        "tail_fork": 0.55
+      }
+    },
+    {
+      "id": "canard",
+      "name_zh": "鸭式",
+      "name_en": "Canard",
+      "family": "glider",
+      "origin": "前翼（鸭翼）+ 主翼，俯仰安定靠前翼先失速",
+      "record_note": "抬头倾向明显，适合观察俯仰配平。",
+      "fold_steps": [
+        "先折出较短前翼面",
+        "后方折较宽主翼",
+        "前翼安装角略大于主翼",
+        "机身对折锁住",
+        "主翼上反，前翼接近水平"
+      ],
+      "mass_g": 4.99,
+      "span_m": 0.182,
+      "length_m": 0.168,
+      "area_m2": 0.0194,
+      "mac_m": 0.086,
+      "thickness_m": 0.0012,
+      "sweep_deg": 22,
+      "dihedral_deg": 8,
+      "aero": {
+        "cd0": 0.046,
+        "oswald_e": 0.68,
+        "cl0": 0.16,
+        "cla_per_rad": 2.6,
+        "cl_max": 0.92,
+        "alpha_stall_deg": 15,
+        "cm0": 0.062,
+        "cma_per_rad": -0.55,
+        "cmq": -12.0,
+        "cyb_per_rad": -0.3,
+        "clb_per_rad": -0.09,
+        "cnb_per_rad": 0.07,
+        "clp": -0.4,
+        "cnr": -0.14
+      },
+      "throw": {
+        "speed_ms": 5.0,
+        "pitch_deg": 10.0,
+        "hint": "轻抛，前翼会托住机头"
+      },
+      "visual": {
+        "style": "canard",
+        "paper": "#efe6d2",
+        "nose_sharp": 0.4,
+        "tail_fork": 0.0
+      }
+    },
+    {
+      "id": "stealth",
+      "name_zh": "夜鹰",
+      "name_en": "Stealth / Nighthawk",
+      "family": "flying_wing",
+      "origin": "飞翼/菱形折法，模拟隐身机平面",
+      "record_note": "航向安定弱，侧风会偏。",
+      "fold_steps": [
+        "折成对称菱形飞翼",
+        "几乎没有传统垂尾",
+        "后缘做成反射（上折）以提供俯仰安定",
+        "翼尖微折",
+        "重心靠前，避免尾飘"
+      ],
+      "mass_g": 4.99,
+      "span_m": 0.21,
+      "length_m": 0.148,
+      "area_m2": 0.0215,
+      "mac_m": 0.1,
+      "thickness_m": 0.0009,
+      "sweep_deg": 42,
+      "dihedral_deg": 3,
+      "aero": {
+        "cd0": 0.034,
+        "oswald_e": 0.74,
+        "cl0": 0.05,
+        "cla_per_rad": 2.95,
+        "cl_max": 0.84,
+        "alpha_stall_deg": 12,
+        "cm0": 0.045,
+        "cma_per_rad": -0.18,
+        "cmq": -7.5,
+        "cyb_per_rad": -0.12,
+        "clb_per_rad": -0.03,
+        "cnb_per_rad": 0.03,
+        "clp": -0.28,
+        "cnr": -0.08
+      },
+      "throw": {
+        "speed_ms": 6.0,
+        "pitch_deg": 9.0,
+        "hint": "平送，少侧向"
+      },
+      "visual": {
+        "style": "stealth",
+        "paper": "#e8e2d4",
+        "nose_sharp": 0.7,
+        "tail_fork": 0.0
+      }
+    },
+    {
+      "id": "arrow",
+      "name_zh": "箭矢",
+      "name_en": "Arrow",
+      "family": "dart",
+      "origin": "极尖细长折法，追求初速与穿透",
+      "record_note": "弹道强、滑翔差，落地快。",
+      "fold_steps": [
+        "多次向中线收折机头",
+        "机身细长",
+        "翼展尽量小",
+        "少上反",
+        "重心很靠前"
+      ],
+      "mass_g": 4.99,
+      "span_m": 0.118,
+      "length_m": 0.248,
+      "area_m2": 0.0126,
+      "mac_m": 0.078,
+      "thickness_m": 0.0016,
+      "sweep_deg": 68,
+      "dihedral_deg": 4,
+      "aero": {
+        "cd0": 0.052,
+        "oswald_e": 0.52,
+        "cl0": 0.02,
+        "cla_per_rad": 1.85,
+        "cl_max": 0.6,
+        "alpha_stall_deg": 10,
+        "cm0": 0.016,
+        "cma_per_rad": -0.16,
+        "cmq": -5.5,
+        "cyb_per_rad": -0.28,
+        "clb_per_rad": -0.05,
+        "cnb_per_rad": 0.2,
+        "clp": -0.25,
+        "cnr": -0.19
+      },
+      "throw": {
+        "speed_ms": 7.2,
+        "pitch_deg": 10.0,
+        "hint": "平而直的轻弹"
+      },
+      "visual": {
+        "style": "arrow",
+        "paper": "#f2e8d4",
+        "nose_sharp": 0.99,
+        "tail_fork": 0.0
+      }
+    },
+    {
+      "id": "harrier",
+      "name_zh": "鹞式特技",
+      "name_en": "Harrier",
+      "family": "stunt",
+      "origin": "大升降舵/上反的特技折法，可翻筋斗",
+      "record_note": "用力上抛容易成环，轻抛才直线。",
+      "fold_steps": [
+        "宽翼、短机身",
+        "后缘大幅上折成升降舵",
+        "较大上反",
+        "机头不要太重",
+        "可把翼尖折成副翼观察滚转"
+      ],
+      "mass_g": 4.99,
+      "span_m": 0.2,
+      "length_m": 0.132,
+      "area_m2": 0.021,
+      "mac_m": 0.1,
+      "thickness_m": 0.001,
+      "sweep_deg": 20,
+      "dihedral_deg": 16,
+      "aero": {
+        "cd0": 0.05,
+        "oswald_e": 0.65,
+        "cl0": 0.22,
+        "cla_per_rad": 2.7,
+        "cl_max": 1.05,
+        "alpha_stall_deg": 16,
+        "cm0": 0.095,
+        "cma_per_rad": -0.36,
+        "cmq": -8.5,
+        "cyb_per_rad": -0.45,
+        "clb_per_rad": -0.22,
+        "cnb_per_rad": 0.06,
+        "clp": -0.38,
+        "cnr": -0.12
+      },
+      "throw": {
+        "speed_ms": 5.8,
+        "pitch_deg": 20.0,
+        "hint": "想看筋斗再略抬手；要比远就压低"
+      },
+      "visual": {
+        "style": "glider",
+        "paper": "#f8efd8",
+        "nose_sharp": 0.3,
+        "tail_fork": 0.08
+      }
+    },
+    {
+      "id": "concorde",
+      "name_zh": "协和三角",
+      "name_en": "Concorde / Delta",
+      "family": "delta",
+      "origin": "大后掠三角翼，模拟协和式",
+      "record_note": "高速安定，低速需更大迎角。",
+      "fold_steps": [
+        "折出细长尖头",
+        "机翼成大三角",
+        "几乎全是后掠，没有平直段",
+        "翼尖微折",
+        "机身脊线要直"
+      ],
+      "mass_g": 4.99,
+      "span_m": 0.168,
+      "length_m": 0.236,
+      "area_m2": 0.0178,
+      "mac_m": 0.11,
+      "thickness_m": 0.0011,
+      "sweep_deg": 64,
+      "dihedral_deg": 5,
+      "aero": {
+        "cd0": 0.04,
+        "oswald_e": 0.66,
+        "cl0": 0.05,
+        "cla_per_rad": 2.4,
+        "cl_max": 0.9,
+        "alpha_stall_deg": 18,
+        "cm0": 0.03,
+        "cma_per_rad": -0.28,
+        "cmq": -8.8,
+        "cyb_per_rad": -0.25,
+        "clb_per_rad": -0.06,
+        "cnb_per_rad": 0.1,
+        "clp": -0.33,
+        "cnr": -0.15
+      },
+      "throw": {
+        "speed_ms": 6.6,
+        "pitch_deg": 12.0,
+        "hint": "三角翼喜欢平稳速度"
+      },
+      "visual": {
+        "style": "delta",
+        "paper": "#f0e6d0",
+        "nose_sharp": 0.9,
+        "tail_fork": 0.0
+      }
+    },
+    {
+      "id": "sailplane",
+      "name_zh": "长翼滑翔",
+      "name_en": "Sailplane",
+      "family": "glider",
+      "origin": "尽量拉开翼展、提高展弦比的竞赛向折法",
+      "record_note": "最佳升阻比机型之一，侧风敏感。",
+      "fold_steps": [
+        "用纸的长边做翼展",
+        "机身又窄又扁",
+        "翼尖略收成梯形",
+        "上反只要 6° 左右",
+        "后缘极浅升降舵，避免抬头过度"
+      ],
+      "mass_g": 4.99,
+      "span_m": 0.278,
+      "length_m": 0.126,
+      "area_m2": 0.0212,
+      "mac_m": 0.074,
+      "thickness_m": 0.0008,
+      "sweep_deg": 8,
+      "dihedral_deg": 6,
+      "aero": {
+        "cd0": 0.026,
+        "oswald_e": 0.82,
+        "cl0": 0.07,
+        "cla_per_rad": 3.55,
+        "cl_max": 0.96,
+        "alpha_stall_deg": 15,
+        "cm0": 0.038,
+        "cma_per_rad": -0.56,
+        "cmq": -16.0,
+        "lift_scale": 1.20,
+        "cd_scale": 0.46,
+        "cyb_per_rad": -0.48,
+        "clb_per_rad": -0.1,
+        "cnb_per_rad": 0.05,
+        "clp": -0.55,
+        "cnr": -0.12
+      },
+      "throw": {
+        "speed_ms": 5.0,
+        "pitch_deg": 7.0,
+        "hint": "最轻送出，长翼自己找配平"
+      },
+      "visual": {
+        "style": "glider",
+        "paper": "#fffaf0",
+        "nose_sharp": 0.22,
+        "tail_fork": 0.0
+      }
+    },
+    {
+      "id": "boomerang",
+      "name_zh": "回旋",
+      "name_en": "Boomerang",
+      "family": "stunt",
+      "origin": "大上反 + 轻微不对称/方向舵，飞出弧线",
+      "record_note": "用来观察侧滑滚转耦合，不是比远。",
+      "fold_steps": [
+        "宽翼",
+        "很大上反（15°+）",
+        "一侧后缘多折一点当方向舵",
+        "或一侧翼尖多折",
+        "中等力道斜抛"
+      ],
+      "mass_g": 4.99,
+      "span_m": 0.192,
+      "length_m": 0.15,
+      "area_m2": 0.02,
+      "mac_m": 0.096,
+      "thickness_m": 0.001,
+      "sweep_deg": 24,
+      "dihedral_deg": 20,
+      "aero": {
+        "cd0": 0.048,
+        "oswald_e": 0.62,
+        "cl0": 0.11,
+        "cla_per_rad": 2.55,
+        "cl_max": 0.9,
+        "alpha_stall_deg": 14,
+        "cm0": 0.05,
+        "cma_per_rad": -0.34,
+        "cmq": -8.0,
+        "cyb_per_rad": -0.5,
+        "clb_per_rad": -0.32,
+        "cnb_per_rad": 0.04,
+        "clp": -0.3,
+        "cnr": -0.1,
+        "rudder_bias": 0.085
+      },
+      "throw": {
+        "speed_ms": 5.5,
+        "pitch_deg": 12.0,
+        "hint": "斜着轻轻送"
+      },
+      "visual": {
+        "style": "glider",
+        "paper": "#efe2c8",
+        "nose_sharp": 0.35,
+        "tail_fork": 0.2
+      }
+    },
+    {
+      "id": "hammer",
+      "name_zh": "锤子",
+      "name_en": "Hammer",
+      "family": "dart",
+      "origin": "厚重钝机头折法，抗撞、直线",
+      "record_note": "机头多层纸，重心极前。",
+      "fold_steps": [
+        "机头反复折厚",
+        "形成钝锤头",
+        "后面折出短翼",
+        "少上反",
+        "检查锤头左右等重"
+      ],
+      "mass_g": 4.99,
+      "span_m": 0.16,
+      "length_m": 0.188,
+      "area_m2": 0.0155,
+      "mac_m": 0.08,
+      "thickness_m": 0.0022,
+      "sweep_deg": 40,
+      "dihedral_deg": 5,
+      "aero": {
+        "cd0": 0.062,
+        "oswald_e": 0.55,
+        "cl0": 0.03,
+        "cla_per_rad": 2.05,
+        "cl_max": 0.68,
+        "alpha_stall_deg": 11,
+        "cm0": 0.012,
+        "cma_per_rad": -0.3,
+        "cmq": -6.0,
+        "cyb_per_rad": -0.33,
+        "clb_per_rad": -0.06,
+        "cnb_per_rad": 0.17,
+        "clp": -0.3,
+        "cnr": -0.2
+      },
+      "throw": {
+        "speed_ms": 6.4,
+        "pitch_deg": 11.0,
+        "hint": "锤头会压住机头，轻送即可"
+      },
+      "visual": {
+        "style": "hammer",
+        "paper": "#e9dfc8",
+        "nose_sharp": 0.15,
+        "tail_fork": 0.0
+      }
+    },
+    {
+      "id": "shuttle",
+      "name_zh": "航天飞机",
+      "name_en": "Shuttle",
+      "family": "delta",
+      "origin": "宽三角机身 + 双垂尾视觉的折法",
+      "record_note": "阻力偏大，飞起来像钝头再入器。",
+      "fold_steps": [
+        "折出宽扁机身",
+        "后缘折两片小垂尾",
+        "主翼三角",
+        "机头圆钝",
+        "垂尾略外张"
+      ],
+      "mass_g": 4.99,
+      "span_m": 0.175,
+      "length_m": 0.2,
+      "area_m2": 0.019,
+      "mac_m": 0.102,
+      "thickness_m": 0.0015,
+      "sweep_deg": 48,
+      "dihedral_deg": 4,
+      "aero": {
+        "cd0": 0.055,
+        "oswald_e": 0.63,
+        "cl0": 0.07,
+        "cla_per_rad": 2.45,
+        "cl_max": 0.82,
+        "alpha_stall_deg": 15,
+        "cm0": 0.033,
+        "cma_per_rad": -0.33,
+        "cmq": -9.0,
+        "cyb_per_rad": -0.4,
+        "clb_per_rad": -0.07,
+        "cnb_per_rad": 0.19,
+        "clp": -0.36,
+        "cnr": -0.26
+      },
+      "throw": {
+        "speed_ms": 5.8,
+        "pitch_deg": 12.0,
+        "hint": "中等轻送"
+      },
+      "visual": {
+        "style": "shuttle",
+        "paper": "#f5eedd",
+        "nose_sharp": 0.25,
+        "tail_fork": 0.35
+      }
+    },
+    {
+      "id": "tube",
+      "name_zh": "圆筒机",
+      "name_en": "Tube / Cylinder",
+      "family": "specialty",
+      "origin": "把纸卷成筒或半筒再加翼，阻力体为主",
+      "record_note": "气动上接近钝体，飞不远，但轨迹有趣。",
+      "fold_steps": [
+        "把纸卷成圆筒并压住接缝",
+        "筒的一端压扁当机头或保持开口",
+        "两侧贴出短翼（或折出翼面）",
+        "可加很小的尾翼",
+        "轻抛"
+      ],
+      "mass_g": 4.99,
+      "span_m": 0.14,
+      "length_m": 0.21,
+      "area_m2": 0.0135,
+      "mac_m": 0.07,
+      "thickness_m": 0.025,
+      "sweep_deg": 10,
+      "dihedral_deg": 2,
+      "aero": {
+        "cd0": 0.38,
+        "oswald_e": 0.4,
+        "cl0": 0.08,
+        "cla_per_rad": 1.4,
+        "cl_max": 0.55,
+        "alpha_stall_deg": 20,
+        "cm0": 0.02,
+        "cma_per_rad": -0.12,
+        "cmq": -4.0,
+        "cyb_per_rad": -0.55,
+        "clb_per_rad": -0.04,
+        "cnb_per_rad": 0.02,
+        "clp": -0.2,
+        "cnr": -0.08
+      },
+      "throw": {
+        "speed_ms": 4.6,
+        "pitch_deg": 8.0,
+        "hint": "轻轻一推"
+      },
+      "visual": {
+        "style": "tube",
+        "paper": "#f0e4cc",
+        "nose_sharp": 0.0,
+        "tail_fork": 0.0
+      }
+    },
+    {
+      "id": "ring_wing",
+      "name_zh": "环翼",
+      "name_en": "Ring Wing",
+      "family": "specialty",
+      "origin": "纸带首尾相接成环，环本身当升力面",
+      "record_note": "环翼在一定迎角有稳定环流，飞姿特别。",
+      "fold_steps": [
+        "裁或折一条长纸带",
+        "首尾粘/插接成闭环",
+        "环截面做成轻微翼型（前缘圆、后缘薄）",
+        "可加一根细杆当握把",
+        "对准环平面轻抛"
+      ],
+      "mass_g": 3.6,
+      "span_m": 0.16,
+      "length_m": 0.16,
+      "area_m2": 0.018,
+      "mac_m": 0.05,
+      "thickness_m": 0.04,
+      "sweep_deg": 0,
+      "dihedral_deg": 0,
+      "aero": {
+        "cd0": 0.085,
+        "oswald_e": 0.85,
+        "cl0": 0.14,
+        "cla_per_rad": 2.9,
+        "cl_max": 0.8,
+        "alpha_stall_deg": 16,
+        "cm0": 0.03,
+        "cma_per_rad": -0.4,
+        "cmq": -9.5,
+        "cyb_per_rad": -0.2,
+        "clb_per_rad": 0.0,
+        "cnb_per_rad": 0.01,
+        "clp": -0.22,
+        "cnr": -0.06
+      },
+      "throw": {
+        "speed_ms": 4.2,
+        "pitch_deg": 6.0,
+        "hint": "让环面接近水平推出"
+      },
+      "visual": {
+        "style": "ring",
+        "paper": "#f6ecd6",
+        "nose_sharp": 0.0,
+        "tail_fork": 0.0
+      }
+    },
+    {
+      "id": "dc03",
+      "name_zh": "DC-03",
+      "name_en": "DC-03",
+      "family": "record",
+      "origin": "竞赛圈常见的距离向折法，强调锁折与配平",
+      "record_note": "介于中村锁与苏珊之间的竞赛机。",
+      "fold_steps": [
+        "精确中线",
+        "多层锁折固定机头",
+        "中等翼展与后掠",
+        "尾部锁死",
+        "反复微调后缘直到平飞不栽"
+      ],
+      "mass_g": 5.02,
+      "span_m": 0.186,
+      "length_m": 0.198,
+      "area_m2": 0.0158,
+      "mac_m": 0.078,
+      "thickness_m": 0.0012,
+      "sweep_deg": 44,
+      "dihedral_deg": 8,
+      "aero": {
+        "cd0": 0.033,
+        "oswald_e": 0.76,
+        "cl0": 0.07,
+        "cla_per_rad": 3.0,
+        "cl_max": 0.84,
+        "alpha_stall_deg": 13,
+        "cm0": 0.036,
+        "cma_per_rad": -0.4,
+        "cmq": -10.5,
+        "cyb_per_rad": -0.37,
+        "clb_per_rad": -0.1,
+        "cnb_per_rad": 0.13,
+        "clp": -0.44,
+        "cnr": -0.22
+      },
+      "throw": {
+        "speed_ms": 6.6,
+        "pitch_deg": 11.0,
+        "hint": "快而平的轻送"
+      },
+      "visual": {
+        "style": "suzanne",
+        "paper": "#f7f1e2",
+        "nose_sharp": 0.6,
+        "tail_fork": 0.1
+      }
+    },
+    {
+      "id": "fighter",
+      "name_zh": "战斗机",
+      "name_en": "Fighter",
+      "family": "dart",
+      "origin": "带座舱折与双垂尾视觉的儿童常见折法",
+      "record_note": "多层折增加厚度与阻力，飞起来有“重”的感觉。",
+      "fold_steps": [
+        "先折座舱鼓包",
+        "再折尖头",
+        "主翼中等后掠",
+        "尾部折两片垂尾",
+        "翼尖可折导弹状小折"
+      ],
+      "mass_g": 4.99,
+      "span_m": 0.17,
+      "length_m": 0.2,
+      "area_m2": 0.0168,
+      "mac_m": 0.084,
+      "thickness_m": 0.0018,
+      "sweep_deg": 46,
+      "dihedral_deg": 7,
+      "aero": {
+        "cd0": 0.06,
+        "oswald_e": 0.58,
+        "cl0": 0.05,
+        "cla_per_rad": 2.25,
+        "cl_max": 0.74,
+        "alpha_stall_deg": 12,
+        "cm0": 0.026,
+        "cma_per_rad": -0.27,
+        "cmq": -7.0,
+        "cyb_per_rad": -0.38,
+        "clb_per_rad": -0.08,
+        "cnb_per_rad": 0.18,
+        "clp": -0.34,
+        "cnr": -0.23
+      },
+      "throw": {
+        "speed_ms": 6.2,
+        "pitch_deg": 12.0,
+        "hint": "中等轻送"
+      },
+      "visual": {
+        "style": "fighter",
+        "paper": "#ece3cf",
+        "nose_sharp": 0.72,
+        "tail_fork": 0.4
+      }
+    },
+    {
+      "id": "tumblewing",
+      "name_zh": "翻飞翼",
+      "name_en": "Tumblewing",
+      "family": "specialty",
+      "origin": "单张纸条绕展向轴翻滚下落，常用于走飞（walkalong）",
+      "record_note": "不是常规投掷机；靠翻滚与极低翼载慢慢飘。",
+      "fold_steps": [
+        "取一张窄长纸条（约 4×20 cm）",
+        "两端向相反方向折一点配重/迎角",
+        "不要折成飞机机身",
+        "双手水平释放，让它自己翻起来",
+        "可用纸板在后方扇风走飞"
+      ],
+      "mass_g": 1.15,
+      "span_m": 0.2,
+      "length_m": 0.045,
+      "area_m2": 0.0088,
+      "mac_m": 0.044,
+      "thickness_m": 0.00012,
+      "sweep_deg": 0,
+      "dihedral_deg": 0,
+      "mode": "tumble",
+      "aero": {
+        "cd0": 0.22,
+        "oswald_e": 0.5,
+        "cl0": 0.35,
+        "cla_per_rad": 1.8,
+        "cl_max": 0.7,
+        "alpha_stall_deg": 25,
+        "cm0": 0.0,
+        "cma_per_rad": -0.05,
+        "cmq": -2.0,
+        "cyb_per_rad": -0.05,
+        "clb_per_rad": 0.0,
+        "cnb_per_rad": 0.0,
+        "clp": 0.15,
+        "cnr": -0.02
+      },
+      "throw": {
+        "speed_ms": 2.4,
+        "pitch_deg": 0.0,
+        "hint": "几乎是放手"
+      },
+      "visual": {
+        "style": "tumble",
+        "paper": "#f8f2e4",
+        "nose_sharp": 0.0,
+        "tail_fork": 0.0
+      }
+    }
+  ]
+}

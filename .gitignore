@@ -1,0 +1,12 @@
+.godot/
+.run/
+*.translation
+export/
+.DS_Store
+user://
+node_modules/
+.vite-dev.pid
+.vite-dev.log
+.vite-dev.url
+.vite-dev.port
+dist/
