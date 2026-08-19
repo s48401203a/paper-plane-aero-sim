@@ -22,8 +22,11 @@ kill_pidfile() {
 }
 
 if [[ -x "$HOME/.agents/skills/vite-preview-auto/scripts/stop-dev.sh" ]]; then
-	bash "$HOME/.agents/skills/vite-preview-auto/scripts/stop-dev.sh" "$ROOT" || true
-	stopped=1
+	if bash "$HOME/.agents/skills/vite-preview-auto/scripts/stop-dev.sh" "$ROOT"; then
+		stopped=1
+	else
+		echo "stop-dev.sh 退出码 $? ，改用 pid 文件收尾" >&2
+	fi
 fi
 kill_pidfile "$ROOT/.vite-dev.pid" "Vite"
 kill_pidfile "$ROOT/.run/web.pid" "旧 HTML 服务"

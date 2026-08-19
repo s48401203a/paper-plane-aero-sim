@@ -14,6 +14,8 @@ var sock: Node3D
 
 func _ready() -> void:
 	if "--self-test" in OS.get_cmdline_user_args():
+		# 退出要等一帧，这一帧里场景还没搭起来，别让 _process 去摸空引用
+		set_process(false)
 		var err := AeroChecks.run()
 		get_tree().quit(err)
 		return
@@ -61,6 +63,7 @@ func _build() -> void:
 func _apply_current() -> void:
 	var spec := GameState.current_plane()
 	if spec.is_empty():
+		push_error("当前折法取不到参数，飞机未应用: %s" % GameState.selected_id)
 		return
 	plane.apply_spec(spec)
 	plane.set_trim_deg(GameState.trim_deg)
@@ -127,8 +130,13 @@ func _on_venue_changed(_indoor: bool) -> void:
 
 
 func _on_weather_changed(kind: int) -> void:
-	if playfield and playfield.has_method("apply_weather"):
-		playfield.apply_weather(kind)
+	if playfield == null:
+		push_error("场地尚未生成，天气未应用")
+		return
+	if not playfield.has_method("apply_weather"):
+		push_error("场地 %s 没有 apply_weather，天气未应用" % playfield.get_class())
+		return
+	playfield.apply_weather(kind)
 
 
 func _on_thrown(origin: Vector3, velocity: Vector3, _aim: Basis) -> void:

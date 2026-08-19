@@ -55,15 +55,23 @@ def main() -> None:
     os.chdir(root)
     port = pick_port(args.port)
     handler = functools.partial(Handler, directory=root)
-    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
+    try:
+        httpd = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
+    except OSError as exc:
+        raise SystemExit(f"无法监听 127.0.0.1:{port}: {exc}") from exc
     url = f"http://127.0.0.1:{port}/"
     port_file = os.environ.get("PORT_FILE", "")
     if port_file:
-        with open(port_file, "w", encoding="utf-8") as f:
-            f.write(str(port))
+        try:
+            with open(port_file, "w", encoding="utf-8") as f:
+                f.write(str(port))
+        except OSError as exc:
+            httpd.server_close()
+            raise SystemExit(f"无法写入端口文件 {port_file}: {exc}") from exc
     print(url, flush=True)
     if not args.no_open:
-        webbrowser.open(url)
+        if not webbrowser.open(url):
+            print(f"打不开浏览器，请手动访问 {url}", file=sys.stderr, flush=True)
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
