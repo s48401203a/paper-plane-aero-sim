@@ -15,6 +15,9 @@ var sock: Node3D
 func _ready() -> void:
 	if "--self-test" in OS.get_cmdline_user_args():
 		var err := AeroChecks.run()
+		err += UnitChecks.run()
+		err += SceneChecks.run(self)
+		set_process(false)
 		get_tree().quit(err)
 		return
 	if OS.has_feature("web"):

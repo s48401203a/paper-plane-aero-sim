@@ -47,7 +47,8 @@ for arg in "$@"; do
 done
 
 if [[ "$MODE" == "test" ]]; then
-	exec "$GODOT_BIN" --headless --path "$ROOT" --script res://scripts/tests/AeroSelfTest.gd
+	# 走主场景：Autoload（GameState / PlaneCatalog）只在 SceneTree 里存在
+	exec "$GODOT_BIN" --headless --path "$ROOT" -- --self-test
 fi
 
 export_web() {

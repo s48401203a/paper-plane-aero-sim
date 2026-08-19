@@ -138,4 +138,8 @@ Web 预设：`gl_compatibility`、单线程（无需 SharedArrayBuffer）。
 ./start.sh --test
 ```
 
-应打印 `AeroSelfTest PASS`（折法数量、滑翔距离、出手差异、天气、室内静风、回放暂停等）。
+依次跑三套检查，应打印 `AeroSelfTest PASS` / `UnitChecks PASS` / `SceneChecks PASS`：
+
+- `scripts/tests/AeroChecks.gd`：整机飞行行为（折法数量、滑翔距离、出手差异、天气、室内静风、回放暂停等）
+- `scripts/tests/UnitChecks.gd`：纯函数单元检查（AeroMath / FlightState / FlightIntegrator / WeatherKit / ThrowController / ChaseCamera / FoldLibrary）
+- `scripts/tests/SceneChecks.gd`：需要 Autoload 或节点的单元检查（PlaneCatalog / GameState / PaperPlaneMesh / UiFont / 场地边界）
