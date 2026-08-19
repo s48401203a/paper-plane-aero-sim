@@ -42,10 +42,22 @@ func _cjk_font() -> Font:
 	return UiFont.get_font()
 
 
+func _style_control(c: Control, size: int) -> void:
+	c.add_theme_font_override("font", _font)
+	c.add_theme_font_size_override("font_size", size)
+
+
 func _style_label(l: Label, size: int, col: Color) -> void:
-	l.add_theme_font_override("font", _font)
-	l.add_theme_font_size_override("font_size", size)
+	_style_control(l, size)
 	l.add_theme_color_override("font_color", col)
+
+
+func _make_button(text: String, size: int, on_pressed: Callable) -> Button:
+	var b := Button.new()
+	b.text = text
+	_style_control(b, size)
+	b.pressed.connect(on_pressed)
+	return b
 
 
 func _panel(color: Color) -> StyleBoxFlat:
@@ -89,16 +101,11 @@ func _build() -> void:
 	lv.add_child(sub)
 	_filter = LineEdit.new()
 	_filter.placeholder_text = "筛选折法…"
-	_filter.add_theme_font_override("font", _font)
-	_filter.add_theme_font_size_override("font_size", 15)
+	_style_control(_filter, 15)
 	_filter.clear_button_enabled = true
 	_filter.text_changed.connect(_on_filter_changed)
 	lv.add_child(_filter)
-	_list_toggle = Button.new()
-	_list_toggle.text = "展开全部折法"
-	_list_toggle.add_theme_font_override("font", _font)
-	_list_toggle.add_theme_font_size_override("font_size", 13)
-	_list_toggle.pressed.connect(_toggle_list)
+	_list_toggle = _make_button("展开全部折法", 13, _toggle_list)
 	lv.add_child(_list_toggle)
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -123,11 +130,7 @@ func _build() -> void:
 	_title = Label.new()
 	_style_label(_title, 24, Color(0.98, 0.94, 0.86))
 	rv.add_child(_title)
-	_steps_toggle = Button.new()
-	_steps_toggle.text = "展开折法步骤"
-	_steps_toggle.add_theme_font_override("font", _font)
-	_steps_toggle.add_theme_font_size_override("font_size", 13)
-	_steps_toggle.pressed.connect(_toggle_steps)
+	_steps_toggle = _make_button("展开折法步骤", 13, _toggle_steps)
 	rv.add_child(_steps_toggle)
 	_meta = RichTextLabel.new()
 	_meta.bbcode_enabled = true
@@ -212,27 +215,16 @@ func _build_weather_bar() -> void:
 	row.add_theme_constant_override("separation", 6)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_child(row)
-	_venue_btn = Button.new()
-	_venue_btn.add_theme_font_override("font", _font)
-	_venue_btn.add_theme_font_size_override("font_size", 13)
-	_venue_btn.pressed.connect(func() -> void: GameState.set_indoor(not GameState.venue_indoor))
+	_venue_btn = _make_button("", 13, func() -> void: GameState.set_indoor(not GameState.venue_indoor))
 	row.add_child(_venue_btn)
-	var reload_btn := Button.new()
-	reload_btn.text = "重新载入"
-	reload_btn.add_theme_font_override("font", _font)
-	reload_btn.add_theme_font_size_override("font_size", 13)
-	reload_btn.pressed.connect(_reload_page)
+	var reload_btn := _make_button("重新载入", 13, _reload_page)
 	row.add_child(reload_btn)
 	_wx_box = HBoxContainer.new()
 	_wx_box.add_theme_constant_override("separation", 4)
 	row.add_child(_wx_box)
 	for i in _WX.count():
-		var b := Button.new()
-		b.text = _WX.label(i)
-		b.add_theme_font_override("font", _font)
-		b.add_theme_font_size_override("font_size", 12)
 		var kind := i
-		b.pressed.connect(func() -> void: GameState.set_weather(kind))
+		var b := _make_button(_WX.label(i), 12, func() -> void: GameState.set_weather(kind))
 		_wx_box.add_child(b)
 		_wx_btns.append(b)
 	_wx_hint = Label.new()
@@ -298,14 +290,10 @@ func _rebuild_list() -> void:
 				continue
 		elif not _list_open and id != GameState.selected_id:
 			continue
-		var b := Button.new()
-		b.text = "%s  ·  %s" % [p.get("name_zh", ""), p.get("name_en", "")]
-		b.add_theme_font_override("font", _font)
-		b.add_theme_font_size_override("font_size", 14)
+		var b := _make_button("%s  ·  %s" % [p.get("name_zh", ""), p.get("name_en", "")], 14, func() -> void: GameState.select_plane(id))
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.custom_minimum_size = Vector2(270, 28)
 		b.set_meta("plane_id", id)
-		b.pressed.connect(func() -> void: GameState.select_plane(id))
 		_list.add_child(b)
 		_buttons.append(b)
 		shown += 1

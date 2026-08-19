@@ -95,14 +95,7 @@ func _start_replay() -> void:
 
 
 func _plane_basis_from_aim() -> Basis:
-	var fwd := -thrower.aim_basis().z
-	var x := fwd.normalized()
-	var z := x.cross(Vector3.UP)
-	if z.length() < 0.05:
-		z = Vector3.FORWARD
-	z = z.normalized()
-	var y := z.cross(x).normalized()
-	return Basis(x, y, z)
+	return AeroMath.velocity_basis(-thrower.aim_basis().z)
 
 
 func _spawn_venue() -> void:
@@ -132,16 +125,7 @@ func _on_weather_changed(kind: int) -> void:
 
 
 func _on_thrown(origin: Vector3, velocity: Vector3, _aim: Basis) -> void:
-	var b := Basis.IDENTITY
-	var x := velocity.normalized()
-	var z := x.cross(Vector3.UP)
-	if z.length() < 0.05:
-		z = Vector3.FORWARD
-	z = z.normalized()
-	var y := z.cross(x).normalized()
-	var alpha := thrower.launch_alpha_deg()
-	var bank := thrower.launch_bank_deg()
-	b = Basis(x, y, z).rotated(z, deg_to_rad(alpha)).rotated(x, deg_to_rad(bank)).orthonormalized()
+	var b := AeroMath.launch_basis(velocity, thrower.launch_alpha_deg(), thrower.launch_bank_deg())
 	var clean := velocity
 	# 只清掉瞄准跑道时的数值噪声，侧向出手必须保留
 	if absf(thrower.yaw + 90.0) < 0.7 and absf(clean.z) < 0.015:

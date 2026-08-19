@@ -24,10 +24,7 @@ func _ready() -> void:
 	mesh_node = PaperPlaneMesh.new()
 	add_child(mesh_node)
 	trail = MeshInstance3D.new()
-	var tmat := StandardMaterial3D.new()
-	tmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	tmat.albedo_color = Color(1.0, 0.95, 0.8, 0.7)
-	tmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	var tmat := WorldKit.unshaded_mat(Color(1.0, 0.95, 0.8, 0.7), true)
 	tmat.vertex_color_use_as_albedo = true
 	trail.material_override = tmat
 	add_child(trail)
@@ -36,8 +33,7 @@ func _ready() -> void:
 	_gizmo = MeshInstance3D.new()
 	_gizmo.name = "AttitudeGizmo"
 	_gizmo.visible = false
-	var gmat := StandardMaterial3D.new()
-	gmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var gmat := WorldKit.unshaded_mat(Color.WHITE)
 	gmat.vertex_color_use_as_albedo = true
 	_gizmo.material_override = gmat
 	add_child(_gizmo)

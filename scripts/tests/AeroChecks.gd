@@ -138,28 +138,10 @@ static func _sim(id: String, speed: float, pitch_deg: float, wind: Vector3, seco
 	var plane: Dictionary = FoldLibrary.find_id(planes, id).duplicate(true)
 	for k in wx.keys():
 		plane[k] = wx[k]
-	var integ := FlightIntegrator.new()
-	var st := FlightState.new()
 	var pitch := deg_to_rad(pitch_deg)
 	var vel := Vector3(cos(pitch) * speed, sin(pitch) * speed, 0.0)
-	st.pos = Vector3(0, 1.55, 0)
-	st.origin = st.pos
-	st.vel = vel
-	var x := vel.normalized() if vel.length() > 0.05 else Vector3.RIGHT
-	var z := x.cross(Vector3.UP)
-	if z.length() < 0.05:
-		z = Vector3.FORWARD
-	z = z.normalized()
-	var y := z.cross(x).normalized()
 	var a := ThrowController.LAUNCH_ALPHA_DEG if alpha_deg < 0.0 else alpha_deg
-	st.basis = Basis(x, y, z).rotated(z, deg_to_rad(a)).orthonormalized()
-	st.flying = true
-	var t := 0.0
-	var dt := 1.0 / 120.0
-	while t < seconds and st.flying:
-		integ.step(st, plane, wind, dt)
-		t += dt
-	return st
+	return _run_sim(plane, vel, wind, seconds, a)
 
 
 static func _falls() -> bool:
@@ -364,19 +346,16 @@ static func _lands_and_stops() -> bool:
 
 
 static func _sim_vel(id: String, vel: Vector3, wind: Vector3, seconds: float) -> FlightState:
-	var plane := FoldLibrary.find_id(planes, id)
+	return _run_sim(FoldLibrary.find_id(planes, id), vel, wind, seconds, ThrowController.LAUNCH_ALPHA_DEG)
+
+
+static func _run_sim(plane: Dictionary, vel: Vector3, wind: Vector3, seconds: float, alpha_deg: float) -> FlightState:
 	var integ := FlightIntegrator.new()
 	var st := FlightState.new()
 	st.pos = Vector3(0, 1.55, 0)
 	st.origin = st.pos
 	st.vel = vel
-	var x := vel.normalized() if vel.length() > 0.05 else Vector3.RIGHT
-	var z := x.cross(Vector3.UP)
-	if z.length() < 0.05:
-		z = Vector3.FORWARD
-	z = z.normalized()
-	var y := z.cross(x).normalized()
-	st.basis = Basis(x, y, z).rotated(z, deg_to_rad(ThrowController.LAUNCH_ALPHA_DEG)).orthonormalized()
+	st.basis = AeroMath.launch_basis(vel, alpha_deg)
 	st.flying = true
 	var t := 0.0
 	var dt := 1.0 / 120.0

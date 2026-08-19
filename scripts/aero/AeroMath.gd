@@ -29,6 +29,32 @@ static func inertia_diag(mass_kg: float, span_m: float, length_m: float) -> Vect
 	return Vector3(maxf(ixx, 2.0e-7), maxf(iyy, 2.0e-7), maxf(izz, 2.0e-7))
 
 
+static func stall_alpha_rad(p: Dictionary) -> float:
+	return deg_to_rad(float(p.get("alpha_stall_deg", 12.0)))
+
+
+static func velocity_basis(vel: Vector3) -> Basis:
+	## 由速度方向构造机体基：+X 沿速度，+Y 上，+Z 右。
+	var x := vel.normalized() if vel.length() > 0.05 else Vector3.RIGHT
+	var z := x.cross(Vector3.UP)
+	if z.length() < 0.05:
+		z = Vector3.FORWARD
+	z = z.normalized()
+	var y := z.cross(x).normalized()
+	return Basis(x, y, z)
+
+
+static func launch_basis(vel: Vector3, alpha_deg: float, bank_deg := 0.0) -> Basis:
+	## 出手姿态：速度基再抬迎角、压坡度。
+	var b := velocity_basis(vel)
+	var x := b.x
+	var z := b.z
+	b = b.rotated(z, deg_to_rad(alpha_deg))
+	if absf(bank_deg) > 1e-6:
+		b = b.rotated(x, deg_to_rad(bank_deg))
+	return b.orthonormalized()
+
+
 static func aero_angles(v_body: Vector3) -> Vector2:
 	## 返回 (alpha, beta)，弧度。机体 +X 机头，+Y 上，+Z 右。
 	var alpha := atan2(-v_body.y, v_body.x)
@@ -41,7 +67,7 @@ static func lift_coefficient(alpha: float, p: Dictionary) -> float:
 	var cl0 := float(p.get("cl0", 0.05))
 	var cla := float(p.get("cla_per_rad", 2.4))
 	var cl_max := float(p.get("cl_max", 0.8))
-	var a_stall := deg_to_rad(float(p.get("alpha_stall_deg", 12.0)))
+	var a_stall := stall_alpha_rad(p)
 	var cl_lin := cl0 + cla * alpha
 	var sgn := signf(alpha) if absf(alpha) > 1e-6 else 1.0
 	if absf(alpha) <= a_stall:
@@ -60,7 +86,7 @@ static func drag_coefficient(alpha: float, cl: float, p: Dictionary, ar: float) 
 	var e := float(p.get("oswald_e", 0.65))
 	var k := induced_drag_k(ar, e)
 	var cd := cd0 + k * cl * cl
-	var a_stall := deg_to_rad(float(p.get("alpha_stall_deg", 12.0)))
+	var a_stall := stall_alpha_rad(p)
 	if absf(alpha) > a_stall:
 		var extra := 0.55 * sin(alpha) * sin(alpha)
 		cd += extra * clampf((absf(alpha) - a_stall) / 0.55, 0.0, 1.0)
@@ -73,7 +99,7 @@ static func pitch_cm(alpha: float, q_rate: float, airspeed: float, p: Dictionary
 	var cmq := float(p.get("cmq", -8.0))
 	var hat_c := mac / (2.0 * maxf(airspeed, 0.55))
 	var cm := cm0 + cma * alpha + cmq * q_rate * hat_c
-	var a_stall := deg_to_rad(float(p.get("alpha_stall_deg", 12.0)))
+	var a_stall := stall_alpha_rad(p)
 	# 大迎角额外低头：让机头跟上轨迹，避免顶点失速后 α 飙到 50°+
 	if absf(alpha) > a_stall:
 		var excess := absf(alpha) - a_stall

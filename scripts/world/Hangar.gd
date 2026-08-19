@@ -23,36 +23,15 @@ func apply_weather(_kind: int) -> void:
 
 
 func _window(pos: Vector3) -> void:
-	var mi := MeshInstance3D.new()
-	var m := BoxMesh.new()
-	m.size = Vector3(4.4, 2.5, 0.06)
-	mi.mesh = m
-	mi.position = pos
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.62, 0.78, 0.92)
+	var mat := WorldKit.plain_mat(Color(0.62, 0.78, 0.92), 0.12, 0.05)
 	mat.emission_enabled = true
 	mat.emission = Color(0.85, 0.92, 1.0)
 	mat.emission_energy_multiplier = 0.55
-	mat.roughness = 0.12
-	mat.metallic = 0.05
-	mi.material_override = mat
-	add_child(mi)
+	WorldKit.add_mesh(self, WorldKit.box(Vector3(4.4, 2.5, 0.06)), pos, mat)
 
 
 func _box(size: Vector3, pos: Vector3, col: Color, name := "") -> MeshInstance3D:
-	var mi := MeshInstance3D.new()
-	var m := BoxMesh.new()
-	m.size = size
-	mi.mesh = m
-	mi.position = pos
-	if name != "":
-		mi.name = name
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = col
-	mat.roughness = 0.82
-	mi.material_override = mat
-	add_child(mi)
-	return mi
+	return WorldKit.add_mesh(self, WorldKit.box(size), pos, WorldKit.plain_mat(col, 0.82), name)
 
 
 func _add_lights() -> void:
@@ -130,23 +109,9 @@ func _add_marks() -> void:
 	var d := 10
 	while d <= 70:
 		_box(Vector3(0.06, 0.01, 3.2), Vector3(float(d), 0.01, 0.0), Color(0.96, 0.93, 0.82))
-		var lb := Label3D.new()
-		lb.text = "%d m" % d
-		lb.font = UiFont.get_font()
-		lb.font_size = 48
-		lb.position = Vector3(float(d), 0.42, -3.4)
-		lb.modulate = Color(0.95, 0.92, 0.82)
-		lb.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		add_child(lb)
+		WorldKit.add_label3d(self, "%d m" % d, 48, Vector3(float(d), 0.42, -3.4), Color(0.95, 0.92, 0.82))
 		d += 10
-	var start := Label3D.new()
-	start.text = "投掷线  0 m   ·   室内比赛馆"
-	start.font = UiFont.get_font()
-	start.font_size = 42
-	start.position = Vector3(-0.2, 0.55, -2.6)
-	start.modulate = Color(0.96, 0.9, 0.72)
-	start.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	add_child(start)
+	WorldKit.add_label3d(self, "投掷线  0 m   ·   室内比赛馆", 42, Vector3(-0.2, 0.55, -2.6), Color(0.96, 0.9, 0.72))
 
 
 func _add_bleachers() -> void:
@@ -160,14 +125,8 @@ func _add_bleachers() -> void:
 
 
 func _add_banner() -> void:
-	var ban := Label3D.new()
-	ban.text = "室内赛道  78 m    静风比赛条件"
-	ban.font = UiFont.get_font()
-	ban.font_size = 72
-	ban.position = Vector3(LEN - 0.4, 6.2, 0.0)
+	var ban := WorldKit.add_label3d(self, "室内赛道  78 m    静风比赛条件", 72, Vector3(LEN - 0.4, 6.2, 0.0), Color(0.98, 0.94, 0.82), false)
 	ban.rotate_y(deg_to_rad(-90.0))
-	ban.modulate = Color(0.98, 0.94, 0.82)
-	add_child(ban)
 	_box(Vector3(0.08, 2.2, 10.0), Vector3(LEN - 0.05, 6.2, 0.0), Color(0.18, 0.28, 0.48))
 
 
