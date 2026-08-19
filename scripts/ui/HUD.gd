@@ -258,6 +258,11 @@ func _refresh_weather_bar() -> void:
 func _reload_page() -> void:
 	if OS.has_feature("web"):
 		JavaScriptBridge.eval("location.replace(location.pathname + '?t=' + Date.now())")
+		return
+	# 桌面端没有页面可刷，重载场景，别让按钮点了没反应
+	var err := get_tree().reload_current_scene()
+	if err != OK:
+		push_error("重新载入场景失败 (错误 %d)" % err)
 
 
 func _on_filter_changed(text: String) -> void:

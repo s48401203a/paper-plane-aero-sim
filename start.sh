@@ -53,9 +53,16 @@ fi
 export_web() {
 	mkdir -p "$EXPORT_DIR"
 	echo "导出 Godot Web…"
-	"$GODOT_BIN" --headless --path "$ROOT" --export-release "Web" "$EXPORT_DIR/index.html"
-	test -s "$EXPORT_DIR/index.html"
-	test -s "$EXPORT_DIR/index.wasm"
+	if ! "$GODOT_BIN" --headless --path "$ROOT" --export-release "Web" "$EXPORT_DIR/index.html"; then
+		echo "Godot Web 导出失败（检查导出模板版本是否与引擎一致）" >&2
+		return 1
+	fi
+	for f in index.html index.wasm; do
+		if [[ ! -s "$EXPORT_DIR/$f" ]]; then
+			echo "导出产物缺失或为空: $EXPORT_DIR/$f" >&2
+			return 1
+		fi
+	done
 }
 
 if [[ "$MODE" == "web" ]]; then
@@ -71,7 +78,15 @@ if [[ "$MODE" == "web" ]]; then
 		rm -f "$PID_DIR/web.pid" "$PID_DIR/web.port"
 	fi
 	PICK="$HOME/.agents/skills/vite-preview-auto/scripts/pick-port.sh"
+	if [[ ! -f "$PICK" ]]; then
+		echo "未找到端口选择脚本 $PICK" >&2
+		exit 1
+	fi
 	PORT="$(bash "$PICK" "$ROOT" "${VITE_PORT:-5183}")"
+	if [[ -z "$PORT" ]]; then
+		echo "端口选择脚本没有返回端口: $PICK" >&2
+		exit 1
+	fi
 	echo "$PORT" > "$ROOT/.vite-dev.port"
 	URL="http://127.0.0.1:${PORT}"
 	echo "$URL" > "$ROOT/.vite-dev.url"
@@ -90,15 +105,28 @@ if [[ "$MODE" == "web" ]]; then
 	# 0.0.0.0：IPv4 全接口；避免只绑 127.0.0.1 时部分浏览器/代理走 ::1 被拒
 	nohup npm --prefix "$ROOT" run dev -- --host 0.0.0.0 --port "$PORT" >"$ROOT/.vite-dev.log" 2>&1 &
 	echo $! > "$ROOT/.vite-dev.pid"
+	vite_up=0
 	for _ in $(seq 1 40); do
 		if curl -s -o /dev/null --connect-timeout 1 "$URL"; then
+			vite_up=1
 			break
 		fi
 		sleep 0.25
 	done
+	if [[ "$vite_up" -eq 0 ]]; then
+		echo "Vite 未在 10s 内起来（$URL），日志尾部：" >&2
+		tail -n 30 "$ROOT/.vite-dev.log" >&2 || true
+		exit 1
+	fi
 	echo "HTML 预览 $URL"
 	if [[ "$NO_OPEN" -eq 0 ]]; then
-		open "$URL" 2>/dev/null || true
+		if command -v open >/dev/null 2>&1; then
+			open "$URL" || echo "打不开浏览器，请手动访问 $URL" >&2
+		elif command -v xdg-open >/dev/null 2>&1; then
+			xdg-open "$URL" >/dev/null 2>&1 || echo "打不开浏览器，请手动访问 $URL" >&2
+		else
+			echo "本机没有 open/xdg-open，请手动访问 $URL" >&2
+		fi
 	fi
 	exit 0
 fi

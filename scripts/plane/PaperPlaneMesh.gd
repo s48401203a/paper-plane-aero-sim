@@ -20,9 +20,8 @@ func _ready() -> void:
 	add_child(_mesh_inst)
 	add_child(_crease)
 	add_child(_tag)
-	var sh := load("res://shaders/paper.gdshader") as Shader
 	_paper_mat = ShaderMaterial.new()
-	_paper_mat.shader = sh
+	_paper_mat.shader = ResourceKit.load_shader("res://shaders/paper.gdshader")
 	_crease_mat = StandardMaterial3D.new()
 	_crease_mat.albedo_color = Color(0.42, 0.36, 0.28)
 	_crease_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED

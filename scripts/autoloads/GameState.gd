@@ -24,6 +24,7 @@ func _ready() -> void:
 	_sync_mean_wind()
 	_load_records()
 	if PlaneCatalog == null:
+		push_error("PlaneCatalog 自动加载缺失，无法选择折法")
 		return
 	if PlaneCatalog.count() > 0 and not PlaneCatalog.by_id.has(selected_id):
 		selected_id = str(PlaneCatalog.planes[0].get("id", "classic_dart"))
@@ -31,6 +32,7 @@ func _ready() -> void:
 
 func select_plane(id: String) -> void:
 	if not PlaneCatalog.by_id.has(id):
+		push_warning("图鉴里没有这个折法，已忽略选择: %s" % id)
 		return
 	selected_id = id
 	plane_changed.emit(id)
@@ -109,16 +111,16 @@ func best_for(id: String) -> float:
 
 
 func _load_records() -> void:
-	if not FileAccess.file_exists(SAVE_PATH):
+	var data := JsonFile.read_dict(SAVE_PATH, false)
+	if data.is_empty():
 		return
-	var data = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
-	if typeof(data) == TYPE_DICTIONARY:
-		best_distance = data.get("best", {})
-		throws = int(data.get("throws", 0))
+	if data.has("best"):
+		if typeof(data["best"]) == TYPE_DICTIONARY:
+			best_distance = data["best"]
+		else:
+			push_error("成绩存档 best 字段应为字典，已丢弃: %s" % SAVE_PATH)
+	throws = int(data.get("throws", 0))
 
 
 func _save_records() -> void:
-	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	if f == null:
-		return
-	f.store_string(JSON.stringify({ "best": best_distance, "throws": throws }, "\t"))
+	JsonFile.write_dict(SAVE_PATH, { "best": best_distance, "throws": throws })

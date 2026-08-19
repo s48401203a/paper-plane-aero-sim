@@ -121,7 +121,7 @@ func _add_floor() -> void:
 	floor.mesh = box
 	floor.position = Vector3(LEN * 0.5 - 2.0, -0.04, 0.0)
 	var mat := ShaderMaterial.new()
-	mat.shader = load("res://shaders/hangar_floor.gdshader") as Shader
+	mat.shader = ResourceKit.load_shader("res://shaders/hangar_floor.gdshader")
 	floor.material_override = mat
 	add_child(floor)
 
