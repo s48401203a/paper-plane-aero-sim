@@ -113,8 +113,16 @@ func _load_records() -> void:
 		return
 	var data = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
 	if typeof(data) == TYPE_DICTIONARY:
-		best_distance = data.get("best", {})
-		throws = int(data.get("throws", 0))
+		var best = data.get("best", {})
+		if typeof(best) == TYPE_DICTIONARY:
+			best_distance.clear()
+			for id in best:
+				var value: Variant = best[id]
+				if typeof(value) == TYPE_INT or typeof(value) == TYPE_FLOAT:
+					best_distance[str(id)] = float(value)
+		var throw_count = data.get("throws", 0)
+		if typeof(throw_count) == TYPE_INT:
+			throws = throw_count
 
 
 func _save_records() -> void:

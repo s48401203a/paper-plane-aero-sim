@@ -87,8 +87,8 @@ if [[ "$MODE" == "web" ]]; then
 	if [[ ! -d "$ROOT/node_modules" ]]; then
 		(cd "$ROOT" && npm install)
 	fi
-	# 0.0.0.0：IPv4 全接口；避免只绑 127.0.0.1 时部分浏览器/代理走 ::1 被拒
-	nohup npm --prefix "$ROOT" run dev -- --host 0.0.0.0 --port "$PORT" >"$ROOT/.vite-dev.log" 2>&1 &
+	# 只绑 IPv4 回环：预览服务不暴露到局域网（如需外网预览自行加 --host）
+	nohup npm --prefix "$ROOT" run dev -- --host 127.0.0.1 --port "$PORT" >"$ROOT/.vite-dev.log" 2>&1 &
 	echo $! > "$ROOT/.vite-dev.pid"
 	for _ in $(seq 1 40); do
 		if curl -s -o /dev/null --connect-timeout 1 "$URL"; then

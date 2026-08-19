@@ -32,7 +32,7 @@ static func _load_file(path: String, planes: Array[Dictionary], by_id: Dictionar
 		return
 	var root: Dictionary = data
 	var list: Array = []
-	if root.has("planes"):
+	if root.has("planes") and typeof(root["planes"]) == TYPE_ARRAY:
 		list = root["planes"]
 	elif root.has("id"):
 		list = [root]
