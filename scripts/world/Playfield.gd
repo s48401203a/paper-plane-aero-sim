@@ -242,7 +242,7 @@ func _bush(pos: Vector3, rng: RandomNumberGenerator) -> void:
 
 
 func _add_fence() -> void:
-	for side in [-1.0, 1.0]:
+	for side: float in [-1.0, 1.0]:
 		var z := side * 12.4
 		for i in 22:
 			var x := -2.0 + float(i) * 4.0
