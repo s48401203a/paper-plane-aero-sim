@@ -43,24 +43,13 @@ func apply_weather(kind: int) -> void:
 
 
 func _make_mats() -> void:
-	_bark = StandardMaterial3D.new()
-	_bark.albedo_color = Color(0.34, 0.22, 0.13)
-	_bark.roughness = 0.92
+	_bark = WorldKit.plain_mat(Color(0.34, 0.22, 0.13), 0.92)
 	for c in [Color(0.26, 0.56, 0.16), Color(0.38, 0.66, 0.18), Color(0.22, 0.48, 0.14), Color(0.48, 0.70, 0.20)]:
-		var m := StandardMaterial3D.new()
-		m.albedo_color = c
-		m.roughness = 0.86
-		_leaf.append(m)
-	_wood = StandardMaterial3D.new()
-	_wood.albedo_color = Color(0.50, 0.34, 0.20)
-	_wood.roughness = 0.88
-	_cloth = StandardMaterial3D.new()
-	_cloth.albedo_color = Color(0.86, 0.28, 0.18)
-	_cloth.roughness = 0.7
-	_cloud_mat = StandardMaterial3D.new()
-	_cloud_mat.albedo_color = Color(1.0, 0.98, 0.94, 0.88)
+		_leaf.append(WorldKit.plain_mat(c, 0.86))
+	_wood = WorldKit.plain_mat(Color(0.50, 0.34, 0.20), 0.88)
+	_cloth = WorldKit.plain_mat(Color(0.86, 0.28, 0.18), 0.7)
+	_cloud_mat = WorldKit.plain_mat(Color(1.0, 0.98, 0.94, 0.88), 1.0)
 	_cloud_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	_cloud_mat.roughness = 1.0
 
 
 func _add_sun() -> void:
@@ -141,14 +130,9 @@ func _add_clouds() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 9
 	for i in 10:
-		var c := MeshInstance3D.new()
-		var sph := SphereMesh.new()
-		sph.radius = rng.randf_range(6.0, 11.0)
-		sph.height = rng.randf_range(3.2, 5.4)
-		c.mesh = sph
-		c.position = Vector3(rng.randf_range(20.0, 280.0), rng.randf_range(28.0, 42.0), rng.randf_range(-48.0, 48.0))
-		c.material_override = _cloud_mat
-		add_child(c)
+		var sph := WorldKit.sphere(rng.randf_range(6.0, 11.0), rng.randf_range(3.2, 5.4))
+		var pos := Vector3(rng.randf_range(20.0, 280.0), rng.randf_range(28.0, 42.0), rng.randf_range(-48.0, 48.0))
+		WorldKit.add_mesh(self, sph, pos, _cloud_mat)
 
 
 func _add_markers() -> void:
@@ -157,37 +141,15 @@ func _add_markers() -> void:
 		_post(float(d), -5.8, "%d m" % d)
 		_post(float(d), 5.8, "")
 		d += 10 if d < 100 else 25
-	var start := Label3D.new()
-	start.text = "投掷线  0 m"
-	start.font = UiFont.get_font()
-	start.font_size = 48
-	start.position = Vector3(-0.4, 0.42, -2.6)
-	start.modulate = Color(0.96, 0.92, 0.78)
-	start.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	add_child(start)
+	WorldKit.add_label3d(self, "投掷线  0 m", 48, Vector3(-0.4, 0.42, -2.6), Color(0.96, 0.92, 0.78))
 
 
 func _post(x: float, z: float, label: String) -> void:
-	var post := MeshInstance3D.new()
-	var cyl := CylinderMesh.new()
-	cyl.top_radius = 0.04
-	cyl.bottom_radius = 0.05
-	cyl.height = 1.25
-	post.mesh = cyl
-	post.position = Vector3(x, 0.625, z)
-	post.material_override = _wood
-	add_child(post)
+	WorldKit.add_mesh(self, WorldKit.cylinder(0.04, 0.05, 1.25), Vector3(x, 0.625, z), _wood)
 	if label != "":
-		var lb := Label3D.new()
-		lb.text = label
-		lb.font = UiFont.get_font()
-		lb.font_size = 42
-		lb.position = Vector3(x, 1.42, z)
-		lb.modulate = Color(1.0, 0.96, 0.86)
+		var lb := WorldKit.add_label3d(self, label, 42, Vector3(x, 1.42, z), Color(1.0, 0.96, 0.86))
 		lb.outline_modulate = Color(0.12, 0.10, 0.06)
 		lb.outline_size = 8
-		lb.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		add_child(lb)
 
 
 func _add_trees() -> void:
@@ -203,66 +165,34 @@ func _add_trees() -> void:
 
 
 func _tree(pos: Vector3, h: float, rng: RandomNumberGenerator) -> void:
-	var trunk := MeshInstance3D.new()
-	var cyl := CylinderMesh.new()
-	cyl.top_radius = 0.07
-	cyl.bottom_radius = 0.16
-	cyl.height = h * 0.48
-	trunk.mesh = cyl
-	trunk.position = pos + Vector3(0, cyl.height * 0.5, 0)
-	trunk.material_override = _bark
-	add_child(trunk)
+	var cyl := WorldKit.cylinder(0.07, 0.16, h * 0.48)
+	WorldKit.add_mesh(self, cyl, pos + Vector3(0, cyl.height * 0.5, 0), _bark)
 	var leaf_mat := _leaf[rng.randi() % _leaf.size()]
 	for k in 4:
-		var crown := MeshInstance3D.new()
-		var sph := SphereMesh.new()
 		var s := 1.0 if k == 0 else rng.randf_range(0.55, 0.82)
-		sph.radius = h * 0.28 * s
-		sph.height = h * 0.40 * s
-		crown.mesh = sph
-		crown.position = pos + Vector3(
+		var crown_pos := pos + Vector3(
 			rng.randf_range(-0.28, 0.28),
 			h * (0.52 + float(k) * 0.10),
 			rng.randf_range(-0.24, 0.24)
 		)
-		crown.material_override = leaf_mat
-		add_child(crown)
+		WorldKit.add_mesh(self, WorldKit.sphere(h * 0.28 * s, h * 0.40 * s), crown_pos, leaf_mat)
 
 
 func _bush(pos: Vector3, rng: RandomNumberGenerator) -> void:
 	for k in 3:
-		var bush := MeshInstance3D.new()
-		var sph := SphereMesh.new()
-		sph.radius = rng.randf_range(0.22, 0.40)
-		sph.height = rng.randf_range(0.30, 0.52)
-		bush.mesh = sph
-		bush.position = pos + Vector3(rng.randf_range(-0.18, 0.18), sph.height * 0.38, rng.randf_range(-0.16, 0.16))
-		bush.material_override = _leaf[rng.randi() % _leaf.size()]
-		add_child(bush)
+		var sph := WorldKit.sphere(rng.randf_range(0.22, 0.40), rng.randf_range(0.30, 0.52))
+		var bush_pos := pos + Vector3(rng.randf_range(-0.18, 0.18), sph.height * 0.38, rng.randf_range(-0.16, 0.16))
+		WorldKit.add_mesh(self, sph, bush_pos, _leaf[rng.randi() % _leaf.size()])
 
 
 func _add_fence() -> void:
 	for side in [-1.0, 1.0]:
-		var z := side * 12.4
+		var z: float = side * 12.4
 		for i in 22:
 			var x := -2.0 + float(i) * 4.0
-			var post := MeshInstance3D.new()
-			var cyl := CylinderMesh.new()
-			cyl.top_radius = 0.04
-			cyl.bottom_radius = 0.05
-			cyl.height = 1.05
-			post.mesh = cyl
-			post.position = Vector3(x, 0.52, z)
-			post.material_override = _wood
-			add_child(post)
+			WorldKit.add_mesh(self, WorldKit.cylinder(0.04, 0.05, 1.05), Vector3(x, 0.52, z), _wood)
 		for y in [0.38, 0.78]:
-			var rail := MeshInstance3D.new()
-			var box := BoxMesh.new()
-			box.size = Vector3(86.0, 0.05, 0.04)
-			rail.mesh = box
-			rail.position = Vector3(40.0, y, z)
-			rail.material_override = _wood
-			add_child(rail)
+			WorldKit.add_mesh(self, WorldKit.box(Vector3(86.0, 0.05, 0.04)), Vector3(40.0, y, z), _wood)
 
 
 func _add_benches() -> void:
@@ -273,104 +203,33 @@ func _add_benches() -> void:
 
 
 func _bench(pos: Vector3) -> void:
-	var seat := MeshInstance3D.new()
-	var box := BoxMesh.new()
-	box.size = Vector3(1.6, 0.08, 0.42)
-	seat.mesh = box
-	seat.position = pos + Vector3(0, 0.42, 0)
-	seat.material_override = _wood
-	add_child(seat)
-	var back := MeshInstance3D.new()
-	var bb := BoxMesh.new()
-	bb.size = Vector3(1.6, 0.42, 0.06)
-	back.mesh = bb
-	back.position = pos + Vector3(0, 0.68, -0.18 if pos.z < 0.0 else 0.18)
-	back.material_override = _wood
-	add_child(back)
+	WorldKit.add_mesh(self, WorldKit.box(Vector3(1.6, 0.08, 0.42)), pos + Vector3(0, 0.42, 0), _wood)
+	WorldKit.add_mesh(self, WorldKit.box(Vector3(1.6, 0.42, 0.06)), pos + Vector3(0, 0.68, -0.18 if pos.z < 0.0 else 0.18), _wood)
 
 
 func _add_pad() -> void:
-	var pad := MeshInstance3D.new()
-	var box := BoxMesh.new()
-	box.size = Vector3(3.2, 0.08, 2.1)
-	pad.mesh = box
-	pad.position = Vector3(0.0, 0.04, 0.0)
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.62, 0.46, 0.28)
-	mat.roughness = 0.7
-	pad.material_override = mat
-	add_child(pad)
-	var line := MeshInstance3D.new()
-	var lb := BoxMesh.new()
-	lb.size = Vector3(0.08, 0.02, 2.0)
-	line.mesh = lb
-	line.position = Vector3(0.0, 0.09, 0.0)
-	var lm := StandardMaterial3D.new()
-	lm.albedo_color = Color(0.96, 0.93, 0.82)
-	line.material_override = lm
-	add_child(line)
+	WorldKit.add_mesh(self, WorldKit.box(Vector3(3.2, 0.08, 2.1)), Vector3(0.0, 0.04, 0.0), WorldKit.plain_mat(Color(0.62, 0.46, 0.28), 0.7))
+	WorldKit.add_mesh(self, WorldKit.box(Vector3(0.08, 0.02, 2.0)), Vector3(0.0, 0.09, 0.0), WorldKit.plain_mat(Color(0.96, 0.93, 0.82), 1.0))
 
 
 func _add_windsock() -> void:
-	var pole := MeshInstance3D.new()
-	var cyl := CylinderMesh.new()
-	cyl.top_radius = 0.028
-	cyl.bottom_radius = 0.04
-	cyl.height = 3.4
-	pole.mesh = cyl
-	pole.position = Vector3(-1.8, 1.7, 3.6)
-	var metal := StandardMaterial3D.new()
-	metal.albedo_color = Color(0.58, 0.58, 0.55)
-	metal.metallic = 0.35
-	metal.roughness = 0.45
-	pole.material_override = metal
-	add_child(pole)
-	var sock := MeshInstance3D.new()
-	sock.name = "WindSock"
-	var cone := CylinderMesh.new()
-	cone.top_radius = 0.04
-	cone.bottom_radius = 0.18
-	cone.height = 0.72
-	sock.mesh = cone
-	sock.position = Vector3(-1.8, 3.15, 3.6)
-	sock.material_override = _cloth
-	add_child(sock)
+	var metal := WorldKit.plain_mat(Color(0.58, 0.58, 0.55), 0.45, 0.35)
+	WorldKit.add_mesh(self, WorldKit.cylinder(0.028, 0.04, 3.4), Vector3(-1.8, 1.7, 3.6), metal)
+	WorldKit.add_mesh(self, WorldKit.cylinder(0.04, 0.18, 0.72), Vector3(-1.8, 3.15, 3.6), _cloth, "WindSock")
 
 
 func _add_flags() -> void:
 	for x in [25.0, 50.0, 75.0, 100.0]:
 		for side in [-1.0, 1.0]:
-			var pole := MeshInstance3D.new()
-			var cyl := CylinderMesh.new()
-			cyl.top_radius = 0.03
-			cyl.bottom_radius = 0.035
-			cyl.height = 2.4
-			pole.mesh = cyl
-			pole.position = Vector3(x, 1.2, side * 7.2)
-			pole.material_override = _wood
-			add_child(pole)
-			var flag := MeshInstance3D.new()
-			var fb := BoxMesh.new()
-			fb.size = Vector3(0.72, 0.42, 0.02)
-			flag.mesh = fb
-			flag.position = Vector3(x + 0.36, 2.15, side * 7.2)
-			var fm := StandardMaterial3D.new()
-			fm.albedo_color = Color(0.18, 0.42, 0.78) if int(x) % 50 == 0 else Color(0.86, 0.32, 0.16)
-			flag.material_override = fm
-			add_child(flag)
+			WorldKit.add_mesh(self, WorldKit.cylinder(0.03, 0.035, 2.4), Vector3(x, 1.2, side * 7.2), _wood)
+			var fm := WorldKit.plain_mat(Color(0.18, 0.42, 0.78) if int(x) % 50 == 0 else Color(0.86, 0.32, 0.16), 1.0)
+			WorldKit.add_mesh(self, WorldKit.box(Vector3(0.72, 0.42, 0.02)), Vector3(x + 0.36, 2.15, side * 7.2), fm)
 
 
 func _add_horizon_hills() -> void:
 	for i in 8:
-		var hill := MeshInstance3D.new()
-		var sph := SphereMesh.new()
-		sph.radius = 22.0 + float(i) * 5.0
-		sph.height = 11.0 + float(i) * 1.4
-		hill.mesh = sph
+		var sph := WorldKit.sphere(22.0 + float(i) * 5.0, 11.0 + float(i) * 1.4)
+		var pos := Vector3(40.0 + i * 42.0, -3.2, 54.0 if i % 2 == 0 else -58.0)
+		var mat := WorldKit.plain_mat(Color(0.34, 0.52, 0.24).lerp(Color(0.46, 0.60, 0.28), float(i) / 8.0), 0.95)
+		var hill := WorldKit.add_mesh(self, sph, pos, mat)
 		hill.scale = Vector3(1.6, 0.55, 1.15)
-		hill.position = Vector3(40.0 + i * 42.0, -3.2, 54.0 if i % 2 == 0 else -58.0)
-		var mat := StandardMaterial3D.new()
-		mat.albedo_color = Color(0.34, 0.52, 0.24).lerp(Color(0.46, 0.60, 0.28), float(i) / 8.0)
-		mat.roughness = 0.95
-		hill.material_override = mat
-		add_child(hill)

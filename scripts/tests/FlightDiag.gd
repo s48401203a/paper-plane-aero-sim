@@ -23,10 +23,7 @@ func _dump(planes: Array[Dictionary], id: String) -> void:
 	st.pos = Vector3(0, 1.55, 0)
 	st.origin = st.pos
 	st.vel = Vector3(cos(pitch) * speed, sin(pitch) * speed, 0.0)
-	var x := st.vel.normalized()
-	var z := x.cross(Vector3.UP).normalized()
-	var y := z.cross(x).normalized()
-	st.basis = Basis(x, y, z).rotated(z, deg_to_rad(ThrowController.LAUNCH_ALPHA_DEG)).orthonormalized()
+	st.basis = AeroMath.launch_basis(st.vel, ThrowController.LAUNCH_ALPHA_DEG)
 	st.flying = true
 	print("==== %s  v=%.2f pitch=%.1f  area=%.4f span=%.3f ====" % [
 		id, speed, pitch_deg, float(plane.get("area_m2", 0)), float(plane.get("span_m", 0))

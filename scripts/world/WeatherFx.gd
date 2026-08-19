@@ -63,14 +63,8 @@ func _make_rain() -> CPUParticles3D:
 	p.initial_velocity_min = 10.0
 	p.initial_velocity_max = 16.0
 	p.position = Vector3(28.0, 16.0, 0.0)
-	var mesh := BoxMesh.new()
-	mesh.size = Vector3(0.012, 0.22, 0.012)
-	p.mesh = mesh
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.albedo_color = Color(0.72, 0.80, 0.88, 0.45)
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	p.material_override = mat
+	p.mesh = WorldKit.box(Vector3(0.012, 0.22, 0.012))
+	p.material_override = WorldKit.unshaded_mat(Color(0.72, 0.80, 0.88, 0.45), true)
 	return p
 
 
@@ -89,13 +83,6 @@ func _make_dust() -> CPUParticles3D:
 	p.initial_velocity_min = 0.4
 	p.initial_velocity_max = 1.2
 	p.position = Vector3(22.0, 0.4, 0.0)
-	var mesh := SphereMesh.new()
-	mesh.radius = 0.035
-	mesh.height = 0.07
-	p.mesh = mesh
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.albedo_color = Color(1.0, 0.78, 0.42, 0.22)
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	p.material_override = mat
+	p.mesh = WorldKit.sphere(0.035, 0.07)
+	p.material_override = WorldKit.unshaded_mat(Color(1.0, 0.78, 0.42, 0.22), true)
 	return p
