@@ -13,18 +13,25 @@ const MIME = {
 }
 
 function godotFile(urlPath) {
-  let rel = decodeURIComponent((urlPath || '/').split('?')[0])
+  let rel
+  try {
+    rel = decodeURIComponent((urlPath || '/').split('?')[0])
+  } catch {
+    return null
+  }
+  if (rel.includes('\0')) return null
   if (rel.startsWith('/play/')) rel = rel.slice(5) || '/'
   if (rel === '/' || rel === '') rel = '/index.html'
-  const file = path.join(GODOT_DIR, rel.replace(/^\/+/, ''))
-  if (!file.startsWith(GODOT_DIR)) return null
+  const file = path.resolve(GODOT_DIR, rel.replace(/^\/+/, ''))
+  const inside = path.relative(GODOT_DIR, file)
+  if (inside === '' || inside.startsWith('..') || path.isAbsolute(inside)) return null
   if (!fs.existsSync(file) || !fs.statSync(file).isFile()) return null
   return file
 }
 
 export default defineConfig({
   server: {
-    host: true,
+    host: '127.0.0.1',
     port: 5183,
     strictPort: true,
     headers: {

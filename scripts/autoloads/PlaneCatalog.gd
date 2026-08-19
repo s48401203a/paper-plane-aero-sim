@@ -18,7 +18,8 @@ func reload() -> void:
 	if FileAccess.file_exists("res://data/planes.json"):
 		var data: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/planes.json"))
 		if typeof(data) == TYPE_DICTIONARY and (data as Dictionary).has("paper_defaults"):
-			paper_defaults = (data as Dictionary)["paper_defaults"]
+			if typeof((data as Dictionary)["paper_defaults"]) == TYPE_DICTIONARY:
+				paper_defaults = (data as Dictionary)["paper_defaults"]
 	planes = FoldLibrary.load_all()
 	for p in planes:
 		by_id[str(p.get("id", ""))] = p
